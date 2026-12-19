@@ -1,0 +1,18 @@
+{
+  "name": "skyops",
+  "version": "0.1.0",
+  "description": "An AI operations agent for a drone fleet, built on AI Connect: server-enforced approvals, a safety officer's co-signature, one-time approval tokens and a hash-chained audit log.",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@tensorpass/aiconnect": "0.1.24",
+    "@tensorpass/aiconnect-elements": "0.1.24"
+  }
+}

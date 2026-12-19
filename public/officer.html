@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyOps safety officer desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f1ea;--panel:#fff;--line:#ddd6c8;--ink:#17191b;--muted:#5d625f;--orange:#e2541b;--red:#c62f34;--amber:#b87406;--ok:#16834f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;margin:0}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--ink);color:#fff;padding:18px clamp(16px,4vw,40px);display:flex;flex-wrap:wrap;gap:12px;align-items:baseline}
+header h1{font-size:24px;margin-inline-end:auto}
+header span{color:#c9cec9}
+main{max-width:1100px;margin:0 auto;padding:24px clamp(16px,4vw,40px);display:grid;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,textarea{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{width:100%;min-height:64px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+button.refuse{background:#fff;color:var(--red);border-color:var(--red)}
+.err{color:var(--red)}
+.req{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px}
+@media(max-width:800px){.req{grid-template-columns:1fr}}
+.req h2{font-size:22px}
+dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 12px;margin:14px 0}
+dt{color:var(--muted)}dd{margin:0}
+.zones span{display:inline-block;background:#f0a83a33;color:#6a4300;border-radius:6px;padding:1px 8px;margin:0 4px 4px 0;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+svg{width:100%;height:auto;border-radius:10px;background:#0f1517}
+svg .ground{fill:#132b26}svg .grid line{stroke:#ffffff12;stroke-width:2}
+svg text{fill:#e9eff1;font:600 30px Inter,sans-serif;text-anchor:middle}svg text.small{font-size:22px;fill:#ffffffb0}
+svg .zone.prohibited circle{fill:#e5484d33;stroke:#e5484d;stroke-width:5}
+svg .zone.restricted circle{fill:#f0a83a26;stroke:#f0a83a;stroke-width:5;stroke-dasharray:22 12}
+svg .site rect{fill:#3ccf9140;stroke:#3ccf91;stroke-width:4}svg .site text{text-anchor:start;font-size:26px}
+svg .base polygon{fill:#ff6a2b}
+svg .plan{fill:none;stroke:#ff6a2b;stroke-width:7}
+svg .wp circle{fill:#ff6a2b}svg .wp text{font-size:22px;fill:#fff}
+.empty{color:var(--muted)}
+.demo{color:var(--amber);font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>Safety officer desk</h1><span id="who">Restricted airspace authorisations</span></header>
+<main>
+  <section class="panel" id="login">
+    <form id="loginForm">
+      <label for="pin">Officer PIN</label>
+      <input id="pin" inputmode="numeric" autocomplete="off" required>
+      <button>Sign in</button>
+      <span class="err" id="loginErr"></span>
+    </form>
+    <p class="demo" id="pinHint" hidden></p>
+  </section>
+  <section id="queue" hidden></section>
+</main>
+<script type="module" src="/officer.js"></script>
+</body>
+</html>
