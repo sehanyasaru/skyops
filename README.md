@@ -1,5 +1,7 @@
 # SkyOps: a drone operations agent you can trust with real actions
 
+**Demo video:** https://www.loom.com/share/fde67b6b66534e9cac3bffb50dae2127
+
 SkyOps is an AI operations console for a drone fleet, built on [AI Connect](https://github.com/tensorpass/aiconnect). A pilot asks the agent in plain language ("survey the school roof with SKY-01 at 60 m"). The agent plans and checks the flight through MCP tools, then launches it. Each risky step needs a person, and the server enforces that even if the page, the model or a script is compromised.
 
 The AI runs on the pilot's own account (ChatGPT, Claude, Gemini, Grok or OpenRouter) through AI Wallet. The server holds no AI key and pays nothing per answer.
